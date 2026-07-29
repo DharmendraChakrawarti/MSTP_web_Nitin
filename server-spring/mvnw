@@ -1,0 +1,25 @@
+#!/bin/sh
+# Maven Wrapper for Unix/Linux/macOS
+
+BASEDIR=$(cd "$(dirname "$0")" && pwd)
+WRAPPER_JAR="$BASEDIR/.mvn/wrapper/maven-wrapper.jar"
+
+# Download wrapper jar if not present
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "Downloading Maven Wrapper..."
+    mkdir -p "$BASEDIR/.mvn/wrapper"
+    if command -v curl > /dev/null 2>&1; then
+        curl -sL -o "$WRAPPER_JAR" "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.2/maven-wrapper-3.3.2.jar"
+    elif command -v wget > /dev/null 2>&1; then
+        wget -q -O "$WRAPPER_JAR" "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.2/maven-wrapper-3.3.2.jar"
+    else
+        echo "Error: Neither curl nor wget found. Cannot download maven-wrapper.jar"
+        exit 1
+    fi
+fi
+
+exec java \
+    $MAVEN_OPTS \
+    -Dmaven.multiModuleProjectDirectory="$BASEDIR" \
+    -classpath "$WRAPPER_JAR" \
+    org.apache.maven.wrapper.MavenWrapperMain "$@"
